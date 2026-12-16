@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <UseWindowsForms>true</UseWindowsForms>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Include="..\Lab06\weather\Weather.cs" Link="weather\Weather.cs" />
+        <Compile Include="..\Lab06\weather\ApiKey.cs" Link="weather\ApiKey.cs" />
+        <None Include="..\Lab06\.env" Link=".env" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="..\tasks\С09\city.txt" Link="city.txt" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>

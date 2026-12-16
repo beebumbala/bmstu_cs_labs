@@ -1,0 +1,23 @@
+name: lab11
+
+services:
+  northwind:
+    image: postgres:17-alpine
+    container_name: lab11-northwind
+    environment:
+      POSTGRES_DB: northwind
+      POSTGRES_USER: northwind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - northwind-data:/var/lib/postgresql/data
+      - ./docker/northwind.sql:/docker-entrypoint-initdb.d/northwind.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U northwind -d northwind"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  northwind-data:

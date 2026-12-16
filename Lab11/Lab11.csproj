@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.12" />
+        <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+        <Compile Include="..\Lab10\data\StocksContext.cs" Link="data\StocksContext.cs" />
+        <Compile Include="..\Lab10\stocks\*.cs" Link="stocks\%(Filename)%(Extension)" />
+        <None Include="..\Lab10\results\stocks.db" Link="stocks.db" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,61 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Эксперименты";
+}
+<nav>
+    <a asp-page="/Researchers/Index">Сотрудники</a>
+    <a asp-page="/Projects/Index">Проекты</a>
+    <a asp-page="/Experiments/Index">Эксперименты</a>
+</nav>
+<div asp-validation-summary="All"></div>
+<table>
+    <thead><tr><th>Id</th><th>Название</th><th>Дата</th><th>Сотрудник</th><th>Проект</th><th>Результат</th><th>Действия</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model.Items)
+    {
+        <tr>
+            <td>@item.Id</td><td>@(item.Title)</td><td>@(item.Date.ToString("dd.MM.yyyy"))</td><td>@(item.Researcher?.Name)</td><td>@(item.Project?.Title)</td><td>@(item.Result)</td>
+            <td class="actions">
+                <a asp-route-id="@item.Id">Открыть</a>
+                <form method="post" asp-page-handler="Delete" class="inline">
+                    <input type="hidden" name="id" value="@item.Id" />
+                    <button class="danger" type="submit">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<h2>@(Model.Item.Id == 0 ? "Новая запись" : "Редактирование записи №" + Model.Item.Id)</h2>
+<form method="post" asp-page-handler="Save">
+    <input type="hidden" asp-for="Item.Id" />
+    <label asp-for="Item.Title"></label>
+    <input asp-for="Item.Title" />
+    <span asp-validation-for="Item.Title"></span>
+    <label asp-for="Item.Date"></label>
+    <input asp-for="Item.Date" />
+    <span asp-validation-for="Item.Date"></span>
+    <label asp-for="Item.ResearcherId"></label>
+    <select asp-for="Item.ResearcherId">
+        <option value="0">Выберите...</option>
+        @foreach (var item in Model.Researchers)
+        {
+            <option value="@item.Id">@item.Name</option>
+        }
+    </select>
+    <span asp-validation-for="Item.ResearcherId"></span>
+    <label asp-for="Item.ProjectId"></label>
+    <select asp-for="Item.ProjectId">
+        <option value="0">Выберите...</option>
+        @foreach (var item in Model.Projects)
+        {
+            <option value="@item.Id">@item.Title</option>
+        }
+    </select>
+    <span asp-validation-for="Item.ProjectId"></span>
+    <label asp-for="Item.Result"></label>
+    <textarea asp-for="Item.Result" rows="3"></textarea>
+    <span asp-validation-for="Item.Result"></span>
+    <div><button type="submit">Сохранить</button><a asp-page="Index">Новая запись</a></div>
+</form>

@@ -1,0 +1,4 @@
+Northwind PostgreSQL data: https://raw.githubusercontent.com/pthom/northwind_psql/master/northwind.sql
+License: https://raw.githubusercontent.com/pthom/northwind_psql/master/LICENSE
+Changes: removed obsolete default_with_oids; added identity generation for categories.
+Loaded by the official PostgreSQL Docker image only on first initialization of an empty volume.
